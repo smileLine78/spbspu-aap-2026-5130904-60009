@@ -14,6 +14,7 @@ namespace shulzhenko
     void move(double dx, double dy) override;
     void move(const point_t &pos) override;
     void scale(double coefficient) override;
+    Shape *clone() const override;
 
   private:
     point_t p_[4];

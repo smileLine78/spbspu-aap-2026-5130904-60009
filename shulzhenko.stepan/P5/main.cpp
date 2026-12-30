@@ -9,6 +9,7 @@
 #include "../common/ellipse.hpp"
 #include "../common/rectangle.hpp"
 #include "../common/shape.hpp"
+#include "../common/shape-utils.hpp"
 
 namespace shulzhenko
 {
@@ -37,31 +38,6 @@ namespace shulzhenko
   constexpr point_t concave2_p2 = {3.0, 1.0};
   constexpr point_t concave2_p3 = {6.0, 0.0};
   constexpr point_t concave2_p4 = {6.0, 4.0};
-
-  void printFrame(std::ostream &out, const rectangle_t &frame)
-  {
-    out << "frame: center (" << frame.pos.x << ", " << frame.pos.y << ")";
-    out << ", width " << frame.width << ", height " << frame.height;
-  }
-
-  void readParameters(std::istream &in, point_t &pivot, double &factor)
-  {
-    if (!(in >> pivot.x >> pivot.y >> factor))
-    {
-      throw std::invalid_argument("Expected 3 numbers: x, y, factor");
-    }
-
-    char extra = 0;
-    if (in >> extra)
-    {
-      throw std::invalid_argument("Unexpected characters after input");
-    }
-
-    if (factor <= 0.0)
-    {
-      throw std::invalid_argument("Scale factor must be positive");
-    }
-  }
 
   double getTotalArea(const Shape *const *shapes, std::size_t count)
   {
@@ -97,19 +73,6 @@ namespace shulzhenko
 
     const point_t center = {(left + right) / 2, (bottom + top) / 2};
     return {right - left, top - bottom, center};
-  }
-
-  void scaleShape(Shape &shape, const point_t &pivot, double factor)
-  {
-    const point_t before = shape.getFrameRect().pos;
-    shape.move(pivot);
-    const point_t after = shape.getFrameRect().pos;
-
-    const double dx = (before.x - after.x) * factor;
-    const double dy = (before.y - after.y) * factor;
-
-    shape.scale(factor);
-    shape.move(dx, dy);
   }
 
   void scaleShapes(Shape *const *shapes, std::size_t count, const point_t &pivot, double factor)

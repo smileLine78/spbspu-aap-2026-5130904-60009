@@ -120,4 +120,9 @@ namespace shulzhenko
       p_[i].y = center_.y + (p_[i].y - center_.y) * coefficient;
     }
   }
+
+  Shape *Concave::clone() const
+  {
+    return new Concave(*this);
+  }
 }
